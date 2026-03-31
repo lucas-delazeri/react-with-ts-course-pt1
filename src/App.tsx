@@ -1,4 +1,5 @@
 import React, {createContext} from 'react';
+import Context from './components/Context';
 
  type textOrNull = string | null;
 
@@ -54,6 +55,7 @@ function App() {
         }
         {mySecondText &&
           <p>Tem texto na segunda variável</p>}
+        <Context />
       </div>
     </AppContext.Provider>
   );
