@@ -1,3 +1,18 @@
+import React, {createContext} from 'react';
+
+ type textOrNull = string | null;
+
+  type fixed = "Isso" | "Ou" | "Aquilo";
+
+  // context
+  interface IAppContext {
+    language: string,
+    framework: string,
+    projects: number
+  }
+
+  export const AppContext = createContext<IAppContext | null>(null);
+
 function App() {
 
   // 1 - variables
@@ -10,14 +25,17 @@ function App() {
     return `Olá, ${name}!`;
   }
 
-  type textOrNull = string | null;
-
-  type fixed = "Isso" | "Ou" | "Aquilo";
-
   const myText: textOrNull = "Tem algum texto aqui";
   let mySecondText: textOrNull = null;
 
-  const testandoFixed: fixed = "Isso";
+  const testingFixed: fixed = "Isso";
+
+  // context
+  const contextValue: IAppContext = {
+    language: "JavaScript",
+    framework: "React",
+    projects: 5,
+  }
 
   return (
     <div className="App">
