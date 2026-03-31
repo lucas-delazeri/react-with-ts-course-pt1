@@ -10,6 +10,15 @@ function App() {
     return `Olá, ${name}!`;
   }
 
+  type textOrNull = string | null;
+
+  type fixed = "Isso" | "Ou" | "Aquilo";
+
+  const myText: textOrNull = "Tem algum texto aqui";
+  let mySecondText: textOrNull = null;
+
+  const testandoFixed: fixed = "Isso";
+
   return (
     <div className="App">
       <h1>TypeScript com React</h1>
@@ -21,6 +30,11 @@ function App() {
       <h3>
         {userGreeting(name)}
       </h3>
+      {myText && 
+        <p>Tem texto na variável</p>
+      }
+      {mySecondText &&
+        <p>Tem texto na segunda variável</p>}
     </div>
   );
 }
